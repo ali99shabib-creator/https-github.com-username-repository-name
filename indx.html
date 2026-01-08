@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم الإنجليزية - كلمة كل يوم</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> تعلم الإنجليزية</h1>
+            <p class="subtitle">كلمة جديدة كل يوم لتطوير مستواك في اللغة - تحدي 60 يومًا</p>
+        </header>
+
+        <main>
+            <section class="word-of-day">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-day"></i> كلمة اليوم</h2>
+                    <div class="date">اليوم: <span id="current-date"></span></div>
+                </div>
+                <div class="word-card">
+                    <div class="word-display">
+                        <h3 id="today-word">Perseverance</h3>
+                        <p class="phonetic">/ˌpɜː.sɪˈvɪə.rəns/</p>
+                    </div>
+                    <div class="word-details">
+                        <div class="detail">
+                            <span class="label"><i class="fas fa-book"></i> المعنى:</span>
+                            <span id="word-meaning" class="value">إصرار، مثابرة</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label"><i class="fas fa-list"></i> النوع:</span>
+                            <span id="word-type" class="value">اسم</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label"><i class="fas fa-volume-up"></i> النطق:</span>
+                            <button id="pronounce-btn" class="pronounce-btn">
+                                <i class="fas fa-play"></i> استمع للنطق
+                            </button>
+                        </div>
+                    </div>
+                    <div class="example">
+                        <h4><i class="fas fa-comment"></i> مثال:</h4>
+                        <p id="word-example">Success comes with perseverance and hard work. (النجاح يأتي بالمثابرة والعمل الجاد.)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quiz-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> اختبر فهمك</h2>
+                    <div class="score">النقاط: <span id="score">0</span></div>
+                </div>
+                <div class="quiz-card">
+                    <p class="quiz-question">ما معنى الكلمة "<span id="quiz-word">Perseverance</span>"؟</p>
+                    <div class="options">
+                        <button class="option" data-correct="true">إصرار، مثابرة</button>
+                        <button class="option" data-correct="false">تردد، تردد</button>
+                        <button class="option" data-correct="false">كسل، خمول</button>
+                        <button class="option" data-correct="false">سرعة، سرعه</button>
+                    </div>
+                    <div class="feedback">
+                        <p id="feedback-text"></p>
+                        <button id="next-quiz-btn" class="next-btn">السؤال التالي</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sentence-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-edit"></i> استخدم الكلمة في جملة</h2>
+                </div>
+                <div class="sentence-card">
+                    <div class="input-group">
+                        <input type="text" id="sentence-input" placeholder="اكتب جملة تحتوي على كلمة اليوم...">
+                        <button id="submit-sentence" class="submit-btn"><i class="fas fa-check"></i> إضافة</button>
+                    </div>
+                    <div class="saved-sentences">
+                        <h4><i class="fas fa-save"></i> جملك المحفوظة:</h4>
+                        <ul id="sentences-list">
+                            <!-- الجمَل ستظهر هنا -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="progress-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> لوحة الإنجاز الشهرية</h2>
+                    <div class="month">شهر: <span id="current-month"></span></div>
+                </div>
+                <div class="progress-card">
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-info">
+                                <h3 id="learned-words">7</h3>
+                                <p>كلمات مكتسبة</p>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="stat-info">
+                                <h3 id="correct-answers">85%</h3>
+                                <p>نسبة الإجابات الصحيحة</p>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                            <div class="stat-info">
+                                <h3 id="streak-days">12</h3>
+                                <p>يوم متتالي</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-progress">
+                        <h4><i class="fas fa-flag-checkered"></i> تحدي 60 يومًا</h4>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="challenge-progress-fill"></div>
+                            </div>
+                            <p class="progress-text" id="challenge-progress-text">اليوم 1 من 60</p>
+                        </div>
+                        <div class="challenge-info">
+                            <p><i class="fas fa-info-circle"></i> أنت في يوم <span id="current-challenge-day">1</span> من تحدي 60 يومًا لتعلم 60 كلمة إنجليزية جديدة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar">
+                        <h4>تقويم التحدي (60 يوم)</h4>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- التقويم سيتم إنشاؤه بالجافاسكريبت -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>تابعونا للمزيد من الكلمات يومياً!</p>
+            <div class="footer-icons">
+                <i class="fas fa-book"></i>
+                <i class="fas fa-graduation-cap"></i>
+                <i class="fas fa-globe"></i>
+            </div>
+            <p class="copyright">© 2023 تطبيق تعلم الإنجليزية - كلمة كل يوم</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
